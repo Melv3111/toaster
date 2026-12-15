@@ -106,6 +106,26 @@ h1{font-size:28px}
 #pad{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;margin-top:8px}
 #pad button{display:flex;justify-content:center;align-items:center;padding:18px 8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #pad #bDash,#pad #bHide{grid-column:1/-1;padding:14px}
+@media (pointer:coarse),(max-width:700px){
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#game{padding-bottom:178px}
+#cv{width:min(100%,calc((100dvh - 330px)*4/3));margin:0 auto}
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;background:var(--bg,#0d0d0f);border-top:1px solid var(--line);grid-template-columns:repeat(4,1fr);grid-template-rows:52px 96px;grid-template-areas:"L R H H" "L R D J"}
+#pad button{padding:0;font-size:17px;font-weight:600;border-radius:14px;transition:none}
+#pad button:active{background:var(--acc);color:#000}
+#pad #bLeft{grid-area:L}#pad #bRight{grid-area:R}#pad #bHide{grid-area:H;font-size:13px;padding:0 6px}
+#pad #bDash{grid-area:D;font-size:15px;padding:0}#pad #bJump{grid-area:J}
+#pad #bLeft svg,#pad #bRight svg{width:34px;height:34px}
+#game>p.case{display:none}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+#game{padding-bottom:0}
+#back{margin-bottom:6px;padding:4px 10px}
+#hud{margin:6px 0 4px}
+#cv{width:min(calc(100% - 400px),calc((100dvh - 96px)*4/3))}
+#pad{background:none;border:0;pointer-events:none;grid-template-columns:90px 90px 1fr 90px 90px;grid-template-rows:48px 84px;grid-template-areas:"L R . H H" "L R . D J";padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#pad button{pointer-events:auto;opacity:.78;background:#242424cc}
+}
 </style>
 <button id="back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>ok im leaving</button>
 <div id="wrap">
