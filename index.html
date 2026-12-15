@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wet Toaster Games</title>
+<meta name="claude:search" content="A small game site with 50 game cards styled as court evidence, each with a logo and a Play button. One game, Cheese Jailbreak, is a 50-level platformer; the others get stamped TREASON. Search games or open a random one.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--bg:#121212;--s1:#1a1a1a;--s2:#242424;--line:#ffffff17;--t1:#ededed;--t2:#b4b4b4;--t3:#8c8c8c;--acc:#ffc83d;--red:#e5594b;--mono:"Courier Prime",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;padding:24px 16px 64px}
+main{max-width:960px;margin:0 auto}
+h1,h2{font-weight:600;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--s2);padding:8px 16px;font-weight:500;transition:background-color .15s,border-color .15s,transform .1s}
+button:hover{border-color:#ffffff3d}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);color:#1b1503;border-color:var(--acc)}
+svg.i{width:18px;height:18px;stroke-width:1.5;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="hub">
+<style>
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+h1{font-size:28px}
+.bar{display:flex;gap:8px;flex:1 1 280px;min-width:0;max-width:400px}
+#search{flex:1;min-width:0;width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--s1)}
+#random{display:flex;align-items:center;gap:8px}
+#hero{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;background:var(--s1);overflow:hidden;margin-bottom:32px}
+#hero>svg{flex:1 1 320px;width:100%;min-width:0;display:block}
+#hero>div{flex:1 1 260px;padding:24px;align-self:center}
+#hero h2{font-size:32px}
+#hero p{color:var(--t2);margin:8px 0 20px}
+.case{font-family:var(--mono);font-size:13px;color:var(--t3)}
+#hero p.case{margin:0 0 8px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.logo{aspect-ratio:4/3;border-radius:6px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center}
+.logo svg{width:36px;height:36px;stroke-width:1.5;color:var(--t1)}
+.logo b{font-size:15px;line-height:1.15;font-weight:600}
+.v1 b{font-family:var(--mono);font-weight:700}
+.v2 b{border-block:1px solid var(--t3);padding:2px 4px}
+.v3{flex-direction:column-reverse}
+.tile .case{display:flex;justify-content:space-between;padding:0 4px}
+#lock{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+#box{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:24px;width:100%;max-width:320px;text-align:center}
+#why{color:var(--t2);margin:8px 0 20px}
+#stamp{display:inline-block;margin:16px 0 24px;padding:4px 16px;border:4px double var(--red);border-radius:6px;color:var(--red);font:700 36px/1.2 var(--mono);transform:rotate(-9deg);animation:slam .18s .25s cubic-bezier(.2,0,0,1) both}
+@keyframes slam{from{opacity:0;transform:rotate(-9deg) scale(2.2)}}
+</style>
+<header>
+<h1>Wet Toaster Games</h1>
+<div class="bar"><input id="search" type="search" placeholder="Search" aria-label="Search games"><button id="random"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg>Random</button></div>
+</header>
+<div id="hero">
+<svg viewBox="0 0 360 240" role="img" aria-label="A worried wedge of cheese behind jail bars">
+ <rect width="360" height="240" fill="#0b0b0b"/>
+ <path d="M115 0h130l75 240H40z" fill="#ffffff0d"/>
+ <ellipse cx="182" cy="208" rx="112" ry="12" fill="#000"/>
+ <path d="M78 122 268 66l22 36z" fill="#ffe08a"/>
+ <path d="M78 122 290 102v88L78 204z" fill="#ffc83d"/>
+ <g fill="#d99a14"><ellipse cx="112" cy="178" rx="13" ry="11"/><ellipse cx="258" cy="130" rx="15" ry="13"/><ellipse cx="240" cy="176" rx="8" ry="7"/><ellipse cx="222" cy="92" rx="12" ry="5"/></g>
+ <g fill="#1b1503"><circle cx="156" cy="146" r="6"/><circle cx="200" cy="142" r="6"/></g>
+ <path d="M143 133l22-8M213 128l-22-7M162 174q16-12 32-2" fill="none" stroke="#1b1503" stroke-width="4" stroke-linecap="round"/>
+ <g stroke="#6d6d6d" stroke-width="9"><path d="M36 0v240M108 0v240M180 0v100M252 0v240M324 0v240M180 190v50"/></g>
+ <g stroke="#a8a8a8" stroke-width="2"><path d="M34 0v240M106 0v240M178 0v100M250 0v240M322 0v240M178 190v50"/></g>
+ <path d="M0 24h360M0 222h360" stroke="#5a5a5a" stroke-width="11"/>
+</svg>
+<div>
+<p class="case">Exhibit A, filed April 1, 12:08 AM</p>
+<h2>Cheese Jailbreak</h2>
+<p>He committed treason, get him out</p>
+<button class="primary" id="heroPlay">Play</button>
+</div>
+</div>
+<div id="grid"></div>
+<p id="none" class="case" hidden>No games by that name</p>
+<p class="case" style="margin-top:32px;text-align:center">Visitors today: 1</p>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockName" hidden><div id="box">
+<h2 id="lockName"></h2>
+<div id="stamp">TREASON</div>
+<p id="why"></p>
+<button id="ok">oka</button>
+</div></div>
+</section>
+
+<section id="game" hidden>
+<style>
+#game{max-width:640px;margin:0 auto}
+#back{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+#wrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--s1)}
+#cv{display:block;width:100%;aspect-ratio:4/3}
+#over{position:absolute;inset:0;background:#000c;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;padding:16px}
+#over p{color:var(--t2);margin:0}
+#pick{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:8px}
+#hud{display:flex;justify-content:space-between;gap:8px;margin:12px 0 8px}
+#meter{height:6px;border-radius:3px;background:var(--s2);overflow:hidden}
+#fill{height:100%;background:var(--acc)}
+#pad{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;margin-top:8px}
+#pad button{display:flex;justify-content:center;align-items:center;padding:18px 8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pad #bDash,#pad #bHide{grid-column:1/-1;padding:14px}
+</style>
+<button id="back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>All games</button>
+<div id="wrap">
+<canvas id="cv" width="960" height="720" aria-label="Cheese Jailbreak play area"></canvas>
+<div id="over"><h2 id="oTitle"></h2><p id="oText"></p><select id="pick" aria-label="Choose a level"></select><button class="primary" id="go">Play</button></div>
+</div>
+<div id="hud" class="case"><span id="lvl"></span><span id="msg" aria-live="polite"></span><span id="deaths"></span></div>
+<div id="meter"><div id="fill"></div></div>
+<div id="pad">
+<button id="bLeft" aria-label="Move left"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
+<button id="bRight" aria-label="Move right"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+<button id="bJump">Jump</button>
+<button id="bDash" hidden>Dash (K)</button>
+<button id="bHide">Hold to act like normal cheese</button>
+</div>
+<p class="case">Keys: arrows or A / D to move, W or Space to jump, hold S to act normal</p>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const ICONS = {"triangle":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11 17 5l4 5v9H3zM3 11h18\"/><circle cx=\"8\" cy=\"15\" r=\"1.5\"/><circle cx=\"15\" cy=\"16\" r=\"1\"/></svg>","moon":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" /></svg>","ghost":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 10v1\" /><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\" /><path d=\"M9 10v1\" /></svg>","calculator":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /><path d=\"M16 10h.01\" /><path d=\"M12 10h.01\" /><path d=\"M8 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M8 14h.01\" /><path d=\"M12 18h.01\" /><path d=\"M8 18h.01\" /></svg>","book-open":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16\" /><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>","snowflake":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m10 20-1.25-2.5L6 18\" /><path d=\"M10 4 8.75 6.5 6 6\" /><path d=\"m14 20 1.25-2.5L18 18\" /><path d=\"m14 4 1.25 2.5L18 6\" /><path d=\"m17 21-3-6h-4\" /><path d=\"m17 3-3 6 1.5 3\" /><path d=\"M2 12h6.5L10 9\" /><path d=\"m20 10-1.5 2 1.5 2\" /><path d=\"M22 12h-6.5L14 15\" /><path d=\"m4 10 1.5 2L4 14\" /><path d=\"m7 21 3-6-1.5-3\" /><path d=\"m7 3 3 6h4\" /></svg>","wrench":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" /></svg>","scissors":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"3\" /><path d=\"M8.12 8.12 12 12\" /><path d=\"M20 4 8.12 15.88\" /><circle cx=\"6\" cy=\"18\" r=\"3\" /><path d=\"M14.8 14.8 20 20\" /></svg>","utensils":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /><path d=\"M7 2v20\" /><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" /></svg>","bot":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8V4H8\" /><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /><path d=\"M2 14h2\" /><path d=\"M20 14h2\" /><path d=\"M15 13v2\" /><path d=\"M9 13v2\" /></svg>","cloud":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\" /></svg>","smile":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 10V9\" /><path d=\"M16.472 15a6 6 0 0 1-8.943 0\" /><path d=\"M9 10V9\" /><circle cx=\"12\" cy=\"12\" r=\"10\" /></svg>","headphones":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" /></svg>","pizza":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 14-1 1\" /><path d=\"m13.75 18.25-1.25 1.42\" /><path d=\"M17.775 5.654a15.68 15.68 0 0 0-12.121 12.12\" /><path d=\"M18.8 9.3a1 1 0 0 0 2.1 7.7\" /><path d=\"M21.964 20.732a1 1 0 0 1-1.232 1.232l-18-5a1 1 0 0 1-.695-1.232A19.68 19.68 0 0 1 15.732 2.037a1 1 0 0 1 1.232.695z\" /></svg>","sprout":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /><path d=\"M5 21h14\" /></svg>","square-parking":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /></svg>","chart-line":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"m19 9-5 5-4-4-3 3\" /></svg>","arrow-up-down":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 16-4 4-4-4\" /><path d=\"M17 20V4\" /><path d=\"m3 8 4-4 4 4\" /><path d=\"M7 4v16\" /></svg>","flag":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" /></svg>","washing-machine":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h3\" /><path d=\"M17 6h.01\" /><rect width=\"18\" height=\"20\" x=\"3\" y=\"2\" rx=\"2\" /><circle cx=\"12\" cy=\"13\" r=\"5\" /><path d=\"M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5\" /></svg>","scale":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18\" /><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /><path d=\"M7 21h10\" /></svg>","swords":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m13 19 6-6\" /><path d=\"M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5\" /><path d=\"m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586\" /><path d=\"m16 16 4 4\" /><path d=\"m19 21 2-2\" /><path d=\"m5 14 4 4\" /><path d=\"m5 21-2-2\" /><path d=\"M7.5 16.5 4 20\" /></svg>","flower":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\" /><path d=\"M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5\" /><path d=\"M12 7.5V9\" /><path d=\"M7.5 12H9\" /><path d=\"M16.5 12H15\" /><path d=\"M12 16.5V15\" /><path d=\"m8 8 1.88 1.88\" /><path d=\"M14.12 9.88 16 8\" /><path d=\"m8 16 1.88-1.88\" /><path d=\"M14.12 14.12 16 16\" /></svg>","receipt":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17V7\" /><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" /></svg>","drum":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m2 2 8 8\" /><path d=\"m22 2-8 8\" /><ellipse cx=\"12\" cy=\"9\" rx=\"10\" ry=\"5\" /><path d=\"M7 13.4v7.9\" /><path d=\"M12 14v8\" /><path d=\"M17 13.4v7.9\" /><path d=\"M2 9v8a10 5 0 0 0 20 0V9\" /></svg>","croissant":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487\" /><path d=\"M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132\" /><path d=\"M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42\" /><path d=\"M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14\" /><path d=\"M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676\" /></svg>","ship":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v2\" /><path d=\"M12 9.189V13\" /><path d=\"M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\" /><path d=\"M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76\" /><path d=\"M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" /></svg>","zap":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" /></svg>","hand":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /><path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" /><path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" /><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" /></svg>","land-plot":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 8 6-3-6-3v10\" /><path d=\"m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16 12\" /><path d=\"m6.49 12.85 11.02 6.3\" /><path d=\"M17.51 12.85 6.5 19.15\" /></svg>","bone":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z\" /></svg>","ice-cream-cone":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11\" /><path d=\"M17 7A5 5 0 0 0 7 7\" /><path d=\"M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4\" /></svg>","music":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" /><circle cx=\"18\" cy=\"16\" r=\"3\" /><circle cx=\"6\" cy=\"19\" r=\"3\" /></svg>","fish":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\" /><path d=\"M18 12v.5\" /><path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\" /><path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\" /><path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\" /><path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\" /></svg>","hourglass":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" /></svg>","shirt":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\" /></svg>","tornado":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 4H3\" /><path d=\"M18 8H6\" /><path d=\"M19 12H9\" /><path d=\"M16 16h-6\" /><path d=\"M11 20H9\" /></svg>","plane":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\" /></svg>","flower-2":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\" /><circle cx=\"12\" cy=\"8\" r=\"2\" /><path d=\"M12 10v12\" /><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5\" /><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5\" /></svg>","search":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /></svg>","sandwich":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777\" /><path d=\"M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25\" /><path d=\"M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9\" /><path d=\"m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2\" /><rect width=\"20\" height=\"4\" x=\"2\" y=\"11\" rx=\"1\" /></svg>","landmark":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 18v-7\" /><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /><path d=\"M14 18v-7\" /><path d=\"M18 18v-7\" /><path d=\"M3 22h18\" /><path d=\"M6 18v-7\" /></svg>","dumbbell":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /><path d=\"m2.5 21.5 1.4-1.4\" /><path d=\"m20.1 3.9 1.4-1.4\" /><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /><path d=\"m9.6 14.4 4.8-4.8\" /></svg>","badge":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" /></svg>","truck":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /><path d=\"M15 18H9\" /><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /><circle cx=\"17\" cy=\"18\" r=\"2\" /><circle cx=\"7\" cy=\"18\" r=\"2\" /></svg>","drafting-compass":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12.99 6.74 1.93 3.44\" /><path d=\"M19.136 12a10 10 0 0 1-14.271 0\" /><path d=\"m21 21-2.16-3.84\" /><path d=\"m3 21 8.02-14.26\" /><circle cx=\"12\" cy=\"5\" r=\"2\" /></svg>","mail":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /></svg>","waves":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\" /><path d=\"M2 19q2.5 2 5 0t5 0 5 0 5 0\" /><path d=\"M2 5q2.5 2 5 0t5 0 5 0 5 0\" /></svg>","crown":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /><path d=\"M5 21h14\" /></svg>","rocket":"<svg class=\"i\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" /></svg>"};
+
+
+/* ---------- the arcade ---------- */
+const names = ["Cheese Jailbreak", "Moon Plumber", "Taxi for Ghosts", "Shark Accountant", "Lava Librarian", "Penguin Heist", "Sock Mechanic", "Volcano Barber", "Alien Lunch Lady", "Robot Grandpa", "Cloud Farmer", "Vampire Dentist", "Frog DJ", "Submarine Pizza", "Cactus Hugger", "Wizard Parking", "Duck Stock Market", "Haunted Elevator", "Snail Rally", "Astronaut Laundry", "Bee Lawyer", "Knight Delivery", "Goat Yoga", "Tax Ninja", "Octopus Drummer", "Yeti Bakery", "Pirate Spreadsheet", "Hamster Power Plant", "Mime Escape", "Jellyfish Golf", "Dinosaur Intern", "Ice Cream Surgeon", "Crab Orchestra", "Sewer Fishing", "Time Travel Janitor", "Bear Stylist", "Tornado Chef", "Llama Pilot", "Zombie Gardener", "Mole Detective", "Toast Wrestling", "Raccoon Mayor", "Skeleton Gym", "Guess Who Wrote This", "Mermaid Trucker", "Ant Architect", "Sloth Courier", "Sad Driver Simulator", "Pigeon Chess", "Potato Space Race"];
+const excuses = ["The evidence went missing", "The developer is napping", "Coming soon (lie)", "A pigeon ate the code", "Under investigation", "Seized by customs", "Out for lunch since March", "Blocked by a ham sandwich", "The judge said no","I genuinely forgot why this is locked","Good point ig", "Lost in Switzerland"];
+const icons = ["triangle", "moon", "ghost", "calculator", "book-open", "snowflake", "wrench", "scissors", "utensils", "bot", "cloud", "smile", "headphones", "pizza", "sprout", "square-parking", "chart-line", "arrow-up-down", "flag", "washing-machine", "scale", "swords", "flower", "receipt", "drum", "croissant", "ship", "zap", "hand", "land-plot", "bone", "ice-cream-cone", "music", "fish", "hourglass", "shirt", "tornado", "plane", "flower-2", "search", "sandwich", "landmark", "dumbbell", "badge", "truck", "drafting-compass", "mail", "waves", "crown", "rocket"];
+function play(i){
+  if (!i) return start();
+  $("lockName").textContent = names[i];
+  $("why").textContent = excuses[(i + Math.floor(Math.random() * 10)) % excuses.length];
+  $("lock").hidden = false;
+  $("ok").focus();
+}
+names.forEach((name, i) => {
+  const d = document.createElement("div");
+  d.className = "tile";
+  d.innerHTML = '<div class="logo v' + (i % 4) + '">' + ICONS[icons[i]] + '<b>' + name + '</b></div><div class="case"><span>Exhibit</span><span>' + String(i + 1).padStart(2, "0") + '</span></div><button aria-label="Play ' + name + '">Play</button>';
+  d.querySelector("button").onclick = () => play(i);
+  $("grid").appendChild(d);
+});
+$("heroPlay").onclick = start;
+$("ok").onclick = () => $("lock").hidden = true;
+$("lock").onclick = e => { if (e.target === $("lock")) $("lock").hidden = true; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("lock").hidden = true; });
+$("random").onclick = () => play(Math.floor(Math.random() * names.length));
+$("search").oninput = () => {
+  if ($("search").value.toLowerCase() === "woah") { save.top = LEVELS; store(); $("search").value = ""; $("search").placeholder = "Woah"; }
+  const q = $("search").value.toLowerCase();
+  let shown = 0;
+  [...$("grid").children].forEach((t, i) => {
+    t.hidden = !names[i].toLowerCase().includes(q);
+    if (!t.hidden) shown++;
+  });
+  $("none").hidden = shown > 0;
+};
+
+/* ---------- Cheese Jailbreak ---------- */
+/*SIM*/
+const T = 30, LEVELS = 50;
+// Each level is built from its number, so level 12 is always the same level 12.
+// Gaps and steps stay inside what one jump can reach.
+function build(n){
+  if (n > 45) return buildHard(HARD[n - 46]);
+  let seed = n * 7919 + 17;
+  const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + seed % (b - a + 1); };
+  const plats = [{x:0, y:9*T, w:8*T}], traps = [], guards = [];
+  let x = 8, row = 9;
+  const count = 6 + Math.floor(n / 4);
+  for (let i = 0; i < count; i++) {
+    const next = Math.max(5, Math.min(10, row + rnd(-2, 2)));
+    const gap = next < row ? rnd(1, 2) : rnd(1 + (n > 15), 2 + (n > 5));
+    x += gap; row = next;
+    const feature = rnd(0, 2);
+    const trap = n > 5 && feature === 0, guard = n > 10 && feature === 1;
+    const crumble = n > 20 && feature === 2 && rnd(0, n > 35 ? 0 : 1) === 0;
+    const w = guard ? rnd(8, 10) : trap ? rnd(6, 8) : crumble ? rnd(2, 3) : Math.max(2, rnd(5, 7) - Math.floor(n / 14));
+    const p = {x:x*T, y:row*T, w:w*T, crumble};
+    plats.push(p);
+    if (trap) traps.push({x:(x + 3)*T + 4, y:row*T});
+    if (guard) guards.push({lo:(x + 3)*T, hi:(x + w - 1)*T, x:(x + w - 1)*T, y:row*T, face:-1, v:35 + n});
+    x += w;
+  }
+  x += 2;
+  plats.push({x:x*T, y:row*T, w:7*T});
+  return {plats, traps, guards, door:(x + 4)*T, doorY:row*T, width:(x + 7)*T};
+}
+function fresh(n, level){
+  const L = level || build(n);
+  return {L, t:0, dash:1, dashT:0, dashHeld:false, x:60, y:9*T, vy:0, ground:true, coyote:0, buffer:0, held:false, energy:1, frozen:false, face:1,
+    guards:L.guards.map(g => ({...g})), falls:L.plats.map(() => 0), done:false, dead:""};
+}
+// levels 46-50: rest ledges with one brutal gap between each. [kind, gap in pixels]
+function buildHard(list){
+  const L = {plats:[], traps:[], guards:[], saws:[], orbs:[], spikes:[], dash:true};
+  let x = 0;
+  const ledge = w => { L.plats.push({x, y:270, w}); x += w; };
+  ledge(150);
+  list.forEach(([kind, gap], i) => {
+    const mid = x + gap / 2;
+    if (kind === 1) L.spikes.push({x:x + gap*0.3, y:150, w:gap*0.4, h:58});
+    if (kind === 2) L.saws.push({x:mid, y:215, r:15, amp:75, per:1.6});
+    if (kind === 3) L.orbs.push({x:mid, y:215});
+    if (kind === 4) L.plats.push({x:mid - 12, y:300, w:24, spring:true});
+    x += gap;
+    ledge(i === list.length - 1 ? 210 : 90);
+  });
+  L.door = x - 90; L.doorY = 270; L.width = x;
+  return L;
+}
+// x is the middle of the cheese, y is its feet
+function tick(s, key, dt){
+  const L = s.L;
+  s.frozen = key.hide && s.ground && s.energy > 0;
+  s.energy = Math.max(0, Math.min(1, s.energy + (s.frozen ? -dt / 2.5 : key.hide ? 0 : dt / 3)));
+  const move = s.frozen ? 0 : key.right - key.left;
+  s.t += dt;
+  if (move && s.dashT <= 0) s.face = move;
+  if (L.dash && key.dash && !s.dashHeld && s.dash > 0) { s.dash = 0; s.dashT = 0.15; }
+  s.dashHeld = key.dash;
+  const dashing = s.dashT > 0;
+  if (dashing) { s.dashT -= dt; s.x += s.face * 430 * dt; s.vy = 0; }
+  else s.x = Math.max(12, Math.min(L.width - 12, s.x + move * 155 * dt));
+  if (key.jump && !s.held) s.buffer = 0.12;
+  s.held = key.jump;
+  s.buffer -= dt; s.coyote = s.ground ? 0.1 : s.coyote - dt;
+  if (s.buffer > 0 && s.coyote > 0 && !s.frozen) { s.vy = -500; s.coyote = 0; s.buffer = 0; }
+  if (!key.jump && s.vy < -220 && !s.sprung) s.vy = -220;
+  if (s.vy >= 0) s.sprung = false;
+  const before = s.y;
+  if (!dashing) { s.vy = Math.min(700, s.vy + 1400 * dt); s.y += s.vy * dt; }
+  s.ground = false;
+  L.plats.forEach((p, i) => {
+    if (s.falls[i] > 0) s.falls[i] += dt;
+    if (s.falls[i] > 0.55) return;
+    if (s.vy >= 0 && before <= p.y + 1 && s.y >= p.y && s.x + 10 > p.x && s.x - 10 < p.x + p.w) {
+      s.y = p.y; s.dash = 1;
+      if (p.spring) { s.vy = -620; s.sprung = true; return; }
+      s.vy = 0; s.ground = true;
+      if (p.crumble && !s.falls[i]) s.falls[i] = dt;
+    }
+  });
+  for (const g of s.guards) {
+    g.x += g.face * g.v * dt;
+    if (g.x > g.hi) { g.x = g.hi; g.face = -1; }
+    if (g.x < g.lo) { g.x = g.lo; g.face = 1; }
+    if (!s.frozen && Math.abs(s.x - g.x) < 20 && s.y > g.y - 30 && s.y - 20 < g.y) s.dead = "Objection!";
+  }
+  for (const t of L.traps) if (s.x + 9 > t.x && s.x - 9 < t.x + 22 && s.y > t.y - 8 && s.y <= t.y + 4) s.dead = "Snap!";
+  for (const o of L.orbs || []) if (Math.hypot(s.x - o.x, s.y - 11 - o.y) < 22) s.dash = 1;
+  for (const w of L.saws || []) if (Math.hypot(s.x - w.x, s.y - 11 - (w.y + w.amp * Math.sin(s.t / w.per * 6.2832))) < w.r + 8) s.dead = "oop";
+  for (const k of L.spikes || []) if (s.x + 9 > k.x && s.x - 9 < k.x + k.w && s.y > k.y && s.y - 20 < k.y + k.h) s.dead = "oop";
+  if (s.y > 420) s.dead = "Down you go";
+  if (s.ground && s.x > L.door && s.y === L.doorY) s.done = true;
+}
+// one frame at 60 fps. Standing still settles onto a fixed grid so retries behave the same
+const STEP = 155 / 60;
+function frameStep(s, key){
+  for (let i = 0; i < 2 && !s.done && !s.dead; i++) tick(s, key, 1/120);
+  if (s.ground && key.left === key.right && s.dashT <= 0) s.x = Math.round(s.x / STEP) * STEP;
+}
+const HARD = [[[1,147],[0,149],[1,141],[1,144],[1,144],[0,144],[1,140],[1,142],[1,147],[0,145],[1,142],[1,149],[1,145],[0,141],[1,144],[1,141]],[[2,145],[0,145],[2,140],[1,144],[2,141],[2,140],[2,140],[0,143],[2,139],[1,144],[2,139],[2,140],[2,140],[0,150],[2,140],[1,145],[2,140],[2,140],[2,140],[0,146]],[[3,151],[0,145],[3,145],[1,149],[3,153],[2,142],[3,148],[3,153],[3,149],[0,148],[3,146],[1,149],[3,148],[2,141],[3,146],[3,149],[3,149],[0,148],[3,146],[1,153],[3,148],[2,142],[3,153],[3,148]],[[4,285],[1,154],[4,274],[2,143],[4,274],[3,150],[4,275],[4,155],[4,154],[1,149],[4,274],[2,143],[4,274],[3,150],[4,275],[4,154],[4,150],[1,150],[4,272],[2,143],[4,270],[3,155],[4,275],[4,273],[4,270],[1,155],[4,275],[2,144]],[[4,286],[0,153],[4,275],[1,149],[4,147],[2,145],[4,278],[3,150],[4,271],[4,272],[4,272],[0,149],[4,273],[1,154],[4,274],[2,145],[4,151],[3,155],[4,274],[4,274],[4,275],[0,150],[4,274],[1,152],[4,276],[2,144],[4,274],[3,151],[4,273],[4,273],[4,273],[0,153],[4,275],[1,153]]];
+/*END*/
+const cv = $("cv"), ctx = cv.getContext("2d");
+let save = {top:1, deaths:0};
+try { save = Object.assign(save, JSON.parse(localStorage.getItem("cheesePlatform"))); } catch(e) {}
+const store = () => { try { localStorage.setItem("cheesePlatform", JSON.stringify(save)); } catch(e) {} };
+let level = save.top, s = fresh(level), running = false, last = 0, msgTime = 0;
+const key = {left:false, right:false, jump:false, hide:false, dash:false};
+let tapped = {}, bank = 0;
+const press = k => { key[k] = true; tapped[k] = true; };
+const release = () => { Object.keys(key).forEach(k => key[k] = false); tapped = {}; };
+
+function say(t){ $("msg").textContent = t; msgTime = 1.2; }
+const titles = {1:"so ye", 8:"lolz", 14:"good point ig", 23:"incase u might know", 37:"woah", 46:"dash (press K)", 47:"saws", 48:"refills", 49:"springs", 50:"how did you find me"};
+function hud(){
+  $("bDash").hidden = level < 46;
+  $("lvl").textContent = "Level " + level + " of " + LEVELS + (titles[level] ? ": " + titles[level] : "");
+  $("deaths").textContent = "Caught " + save.deaths + "x";
+}
+function menu(title, text){
+  running = false; release();
+  $("oTitle").textContent = title; $("oText").textContent = text;
+  $("pick").innerHTML = Array.from({length:save.top}, (_, i) => '<option value="' + (i + 1) + '">Level ' + (i + 1) + '</option>').join("");
+  $("pick").value = level;
+  $("over").hidden = false;
+}
+function setLevel(n){ level = n; s = fresh(n); hud(); draw(); }
+function start(){
+  $("hub").hidden = true; $("game").hidden = false;
+  setLevel(save.top);
+  menu("Cheese Jailbreak", "Reach the door. Jump the traps and lawyers, or stand very still.");
+  window.scrollTo(0, 0);
+}
+function box(x, y, w, h, c){ ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
+function dot(x, y, r, c){ ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+function draw(){
+  const L = s.L, cam = Math.max(0, Math.min(L.width - 480, s.x - 160));
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  box(0, 0, 480, 360, "#161616");
+  for (let i = -(cam / 2 % 60); i < 480; i += 60) { box(i, 0, 6, 360, "#ffffff08"); }
+  ctx.translate(-Math.round(cam), 0);
+  box(L.door, L.doorY - 56, 38, 56, "#ffc83d"); dot(L.door + 8, L.doorY - 28, 3, "#121212");
+  L.plats.forEach((p, i) => {
+    if (s.falls[i] > 0.55) return;
+    const shake = s.falls[i] ? Math.sin(s.falls[i] * 90) * 2 : 0;
+    box(p.x + shake, p.y, p.w, 14, p.crumble ? "#5a4632" : "#6d6d6d");
+    box(p.x + shake, p.y, p.w, 3, p.crumble ? "#a5825c" : "#a8a8a8");
+  });
+  for (const t of L.traps) { box(t.x, t.y - 4, 22, 4, "#a5825c"); box(t.x + 2, t.y - 9, 18, 2, "#e5594b"); box(t.x + 9, t.y - 9, 3, 6, "#e5594b"); }
+  for (const g of s.guards) {
+    box(g.x - 10, g.y - 20, 20, 20, "#3f4a63"); box(g.x - 2, g.y - 20, 4, 12, "#e5594b");
+    dot(g.x, g.y - 27, 8, "#d9a577"); dot(g.x + g.face*4, g.y - 28, 2, "#121212");
+    box(g.x + g.face*10 - 5, g.y - 10, 10, 8, "#7a5230");
+  }
+  for (const k of L.spikes || []) { box(k.x, k.y, k.w, k.h, "#e5594b"); box(k.x + 3, k.y + 3, k.w - 6, k.h - 6, "#3a1d1a"); }
+  for (const o of L.orbs || []) { dot(o.x, o.y, 11, "#ffc83d55"); dot(o.x, o.y, 5, "#ffc83d"); }
+  for (const w of L.saws || []) { const wy = w.y + w.amp * Math.sin(s.t / w.per * 6.2832); dot(w.x, wy, w.r, "#e5594b"); dot(w.x, wy, 5, "#161616"); }
+  for (const p of L.plats) if (p.spring) box(p.x, p.y - 4, p.w, 6, "#ffc83d");
+  const x = s.x, y = s.y;
+  ctx.fillStyle = "#ffc83d"; ctx.beginPath();
+  ctx.moveTo(x - 12, y - 15); ctx.lineTo(x + 8, y - 23); ctx.lineTo(x + 12, y - 15); ctx.lineTo(x + 12, y); ctx.lineTo(x - 12, y); ctx.fill();
+  dot(x - 7, y - 4, 2.5, "#d99a14"); dot(x + 7, y - 7, 2, "#d99a14");
+  if (!s.frozen) { dot(x - 3 + s.face * 2, y - 11, 2, "#1b1503"); dot(x + 4 + s.face * 2, y - 11, 2, "#1b1503"); }
+  $("fill").style.width = s.energy * 100 + "%";
+}
+function frame(t){
+  if (!running) return;
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  bank += dt;
+  if (msgTime > 0 && (msgTime -= dt) <= 0) $("msg").textContent = "";
+  while (bank >= 1/60 && !s.done && !s.dead) {
+    const now = {};
+    for (const k in key) now[k] = key[k] || !!tapped[k];
+    tapped = {}; frameStep(s, now); bank -= 1/60;
+  }
+  if (s.dead) { say(s.dead); save.deaths++; store(); release(); setLevel(level); }
+  else if (s.done) {
+    if (level === LEVELS) { menu("Free at last", "how did you even get this far"); running = false; return; }
+    say("Level " + level + " cleared");
+    save.top = Math.max(save.top, level + 1); store(); setLevel(level + 1);
+  }
+  draw(); requestAnimationFrame(frame);
+}
+$("go").onclick = () => { $("over").hidden = true; $("go").blur(); running = true; last = performance.now(); requestAnimationFrame(frame); };
+$("pick").onchange = () => setLevel(+$("pick").value);
+$("back").onclick = () => { running = false; release(); $("game").hidden = true; $("hub").hidden = false; };
+const binds = {arrowleft:"left", a:"left", arrowright:"right", d:"right", arrowup:"jump", w:"jump", " ":"jump", arrowdown:"hide", s:"hide", k:"dash", shift:"dash"};
+addEventListener("keydown", e => {
+  const k = binds[e.key.toLowerCase()];
+  if (running && k) { e.preventDefault(); if (!e.repeat) press(k); }
+});
+addEventListener("keyup", e => { const k = binds[e.key.toLowerCase()]; if (k) key[k] = false; });
+addEventListener("blur", release);
+for (const [id, k] of [["bLeft","left"],["bRight","right"],["bJump","jump"],["bHide","hide"], ["bDash","dash"]]) {
+  const b = $(id);
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); press(k); };
+  b.onpointerup = b.onpointercancel = () => key[k] = false;
+  b.oncontextmenu = e => e.preventDefault();
+}
+</script>
+</body>
+</html>
